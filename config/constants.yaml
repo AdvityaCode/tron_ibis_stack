@@ -1,0 +1,4 @@
+# constants.yaml For timing constants and things like that.
+
+heartbeat_timeout_ms: 1500 # [ms] how long can the controller wait before going into fault hold if it does not receive an op_state message.
+state_publish_frequency_hz: 100 # [hz] At what frequency should ROS publish the current state of the robot (TF and joint positions)  

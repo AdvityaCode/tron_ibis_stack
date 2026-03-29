@@ -1,0 +1,122 @@
+# .clang-format
+# Robotics development style configuration
+# Based on ROS C++ style guide with customizations for your team
+# Use with: clang-format -i <file> or clang-format -style=file
+
+---
+Language: Cpp
+Standard: c++20
+
+# Bracket placement (Allman style - your preference)
+BreakBeforeBraces: Allman
+
+# ROS uses 2-space indentation, but robotics often uses 4
+# Adjust based on your team preference
+IndentWidth: 4
+UseTab: Never
+TabWidth: 4
+ColumnLimit: 120
+
+# Alignment and spacing
+AlignTrailingComments: true
+AllowShortBlocksOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+
+# Pointers and references
+PointerAlignment: Left
+DereferenceBindsToType: true
+
+# Function arguments and calls
+BinPackArguments: false
+BinPackParameters: false
+AlignAfterOpenBracket: Align
+ContinuationIndentWidth: 4
+
+# Namespaces
+NamespaceIndentation: None
+CompactNamespaces: false
+
+# Constructor initialization
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+ConstructorInitializerIndentWidth: 4
+
+# Includes
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<[a-z_]+\.h>'
+    Priority: 1
+  - Regex: '^<[a-z_]+>'
+    Priority: 2
+  - Regex: '^<[a-z_]+'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4
+
+# Comments
+ReflowComments: true
+SpaceBeforeBlockComment: true
+
+# Penalties (adjust to prefer line breaks over long lines)
+PenaltyBreakAssignment: 10
+PenaltyBreakBeforeFirstCallParameter: 30
+PenaltyBreakComment: 10
+PenaltyBreakFirstLessLess: 10
+PenaltyBreakString: 10
+PenaltyExcessCharacter: 100
+PenaltyReturnTypeOnItsOwnLine: 60
+
+# Lambda and operators
+LambdaBodyIndentation: Signature
+AllowShortLambdasOnASingleLine: None
+BreakBeforeConceptDeclarations: true
+
+# Access modifiers indentation
+AccessModifierOffset: -2
+IndentAccessModifiers: false
+IndentCaseLabels: false
+IndentGotoLabels: true
+IndentWrappedFunctionNames: true
+
+# Other style options
+AlignArrayOfStructures: Right
+AlignConsecutiveAssignments: false
+AlignConsecutiveBitFields: false
+AlignConsecutiveDeclarations: false
+AlignEscapedNewlines: Right
+AlignOperands: AlignAfterOperator
+SortIncludes: CaseSensitiveASCII
+SortUsingDeclarations: true
+SpaceAfterCStyleCast: true
+SpaceAfterLogicalNot: false
+SpaceAfterTemplateKeyword: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeCpp11BracedList: false
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true
+SpaceBeforeParens: ControlStatements
+SpaceBeforeRangeBasedForLoopColon: true
+SpaceInEmptyBlock: false
+SpaceInEmptyParentheses: false
+SpacesBeforeTrailingComments: 1
+SpacesInAngles: false
+SpacesInCStyleCastParentheses: false
+SpacesInConditionalStatement: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+
+# Line breaking
+BreakAfterJavaFieldAnnotations: false
+BreakBeforeBinaryOperators: NonAssignment
+BreakStringLiterals: true
+BreakTemplateDeclarations: MultiLine
+
+# Whitespace
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 2
+
+# Qualifiers
+QualifierAlignment: Leave

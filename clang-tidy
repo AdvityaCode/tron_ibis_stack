@@ -1,0 +1,73 @@
+# .clang-tidy
+# Robotics development linting configuration
+# Use with: clang-tidy -p build/ src/**/*.cpp
+# Or with CMake: cmake -DCMAKE_CXX_CLANG_TIDY=clang-tidy
+
+---
+Checks: >
+  -* ,
+  
+  # Core checks: performance and safety
+  readability-* ,
+  -readability-else-after-return ,
+  -readability-simplify-boolean-expr ,
+  
+  # Performance checks (important for real-time robotics)
+  performance-* ,
+  -performance-move-const-arg ,
+  
+  # Modern C++ practices (C++20)
+  modernize-* ,
+  -modernize-avoid-c-arrays ,
+  -modernize-use-nodiscard ,
+  -modernize-use-trailing-return-type ,
+  -modernize-use-using ,
+  
+  # Safety checks
+  google-build-* ,
+  google-explicit-constructor ,
+  google-readability-casting ,
+  
+  # Concurrency (for multi-threaded RT code)
+  bugprone-* ,
+  -bugprone-exception-escape ,
+  -bugprone-easily-swappable-parameters ,
+  
+  # Memory management
+  -cppcoreguidelines-owning-memory ,
+  cppcoreguidelines-pro-type-cast-avoid-c-style ,
+  cppcoreguidelines-pro-bounds-constant-array-index ,
+  
+  # RAII and resource management
+  cert-err58-cpp ,
+
+WarningsAsErrors: >
+  google-* ,
+  performance-* ,
+  bugprone-exception-escape
+
+# Configure specific checks
+CheckOptions:
+  # Readability: allow single-letter loop variables
+  - { key: readability-identifier-naming.VariableCase, value: lower_case }
+  - { key: readability-identifier-naming.ParameterCase, value: lower_case }
+  - { key: readability-identifier-naming.LocalVariableCase, value: lower_case }
+  - { key: readability-identifier-naming.PrivateMemberSuffix, value: '_' }
+  
+  # Performance: warn about expensive operations in loops
+  - { key: performance-implicit-conversion-in-loop.MinVarSize, value: '8' }
+  
+  # Modernize: suggest override for virtual functions
+  - { key: modernize-use-override.AllowDifferentParameterNames, value: 'true' }
+  
+  # Concurrency: limits for thread safety checks
+  - { key: bugprone-narrowing-conversions.PedanticMode, value: 'false' }
+
+# Suppress warnings in specific directories or patterns
+HeaderFilterRegex: '.*'
+
+# Treat configuration mismatches as errors
+AnalyzeTemporaryDtors: true
+
+# For header files
+FormatStyle: file

@@ -1,0 +1,16 @@
+[submodule "src/shared_libraries/non_ros/crest_state_machine"]
+	path = src/shared_libraries/non_ros/crest_state_machine
+	url = git@github.com:Crest-Robotics/crest_state_machine.git
+	branch = feature/state_machine_setup
+[submodule "src/shared_libraries/ros/crest_zed_mapping"]
+	path = src/shared_libraries/ros/crest_zed_mapping
+	url = git@github.com:Crest-Robotics/crest_zed_mapping.git
+[submodule "src/shared_libraries/ros/crest_lidar_mapping"]
+	path = src/shared_libraries/ros/crest_lidar_mapping
+	url = git@github.com:Crest-Robotics/crest_lidar_mapping.git
+[submodule "crest_zed_mapping"]
+	path = crest_zed_mapping
+	url = https://github.com/AdvityaCode/crest_zed_mapping
+[submodule "crest_lidar_mapping"]
+	path = crest_lidar_mapping
+	url = https://github.com/AdvityaCode/crest_lidar_mapping
